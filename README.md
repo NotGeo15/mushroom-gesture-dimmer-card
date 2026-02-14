@@ -2,19 +2,24 @@
 
 Hold and swipe on a card to dim lights via gestures.
 
+Showcase: https://imgur.com/a/home-assistant-press-drag-showcase-PyIlb7R
+
 ### Install (HACS)
 
-Add this repository to HACS then install.
-HACS will add the resource automatically, or add it manually as:
-`/hacsfiles/mushroom-gesture-dimmer/mushroom-gesture-dimmer.js`
+Add this repository to HACS then install. Mushroom is required for this card to work.
 
 ### Usage
 
+Entities listed under `control_entities` will be the only fixtures toggled when the icon is pressed.
+
+
+
+**EXAMPLE:**
 ```yaml
 type: custom:mushroom-gesture-dimmer
 entity: light.living_room
 control_entities:
-  - light.wled_1
+  - light.wled_sofa
 tap_action: more-info
 hold_ms: 160
 icon_zone_width: 84
@@ -26,7 +31,4 @@ card:
   entity: light.living_room
   name: Living Room
   icon: mdi:sofa
-  show_brightness_control: false
-  show_color_control: false
-  show_color_temp_control: false
 ```
